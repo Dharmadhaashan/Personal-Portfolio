@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Achievements - Dharmadhaashan P</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* PROFESSIONAL LIGHT BLUE PALETTE */
+        --bg-grad-start: #f0f9ff;
+        --bg-grad-end: #dbeafe;
+        --primary-blue: #0284c7;
+        --accent-blue: #0ea5e9;
+        --text-dark: #0f172a;
+        --text-body: #475569;
+        --sidebar-glass: rgba(255, 255, 255, 0.7);
+        --card-glass: rgba(255, 255, 255, 0.5);
+        --border-light: rgba(0, 0, 0, 0.08);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-grad-start);
+        min-height: 100vh;
+        color: var(--text-dark);
+        /* Allow vertical scrolling now that we have more text */
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      /* BACKGROUND OVERLAY */
+      .light-bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(
+          135deg,
+          var(--bg-grad-start) 0%,
+          var(--bg-grad-end) 100%
+        );
+      }
+
+      /* SIDEBAR NAVIGATION */
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 80px;
+        background: var(--sidebar-glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-right: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 0;
+        z-index: 2000;
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 0.3s ease;
+      }
+
+      @media (hover: hover) {
+        .sidebar:hover {
+          width: 260px;
+          box-shadow: 5px 0 25px rgba(0, 0, 0, 0.05);
+        }
+        .sidebar:hover .nav-text,
+        .sidebar:hover .sidebar-footer {
+          opacity: 1;
+        }
+        .sidebar:hover .sidebar-divider {
+          width: 80%;
+        }
+      }
+
+      .sidebar-logo {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--accent-blue)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        flex-shrink: 0;
+      }
+
+      .sidebar-nav {
+        flex: 1;
+        width: 100%;
+        padding: 0 0.5rem;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        color: var(--text-body);
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border-radius: 8px;
+        margin: 0 0.5rem;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      .nav-link:hover {
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.08);
+      }
+      .nav-link.active {
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.12);
+        border-left: 3px solid var(--primary-blue);
+      }
+      .nav-icon {
+        width: 24px;
+        font-size: 1.2rem;
+        margin-right: 1rem;
+        display: flex;
+        justify-content: center;
+      }
+      .nav-text {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .sidebar-divider {
+        width: 40px;
+        height: 1px;
+        background: var(--border-light);
+        margin: 1.5rem auto;
+      }
+      .sidebar-footer {
+        padding: 1rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--text-body);
+      }
+
+      /* MOBILE MENU TOGGLE */
+      .mobile-menu-toggle {
+        display: none;
+        position: fixed;
+        top: 1.5rem;
+        left: 1.5rem;
+        z-index: 2100;
+        background: white;
+        border: 1px solid var(--border-light);
+        color: var(--text-dark);
+        font-size: 1.5rem;
+        padding: 0.8rem;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+
+      /* MAIN CONTENT CONTAINER */
+      .main-content {
+        margin-left: 80px;
+        padding: 4rem 2rem;
+        max-width: 1200px;
+        margin-right: auto;
+        margin-left: auto;
+        padding-left: 120px; /* Sidebar offset */
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        margin-bottom: 2rem;
+        color: var(--text-dark);
+        letter-spacing: -1px;
+      }
+
+      /* TEXT LIST GRID */
+      .achievement-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 5rem;
+      }
+
+      .text-card {
+        background: var(--card-glass);
+        backdrop-filter: blur(10px);
+        border: 1px solid white;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(2, 132, 199, 0.05);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+
+      .text-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-blue);
+      }
+
+      .text-card i {
+        font-size: 1.5rem;
+        color: var(--primary-blue);
+        margin-bottom: 15px;
+        display: block;
+      }
+
+      .text-card h2 {
+        font-size: 1.2rem;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+      }
+
+      .text-card p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--text-body);
+      }
+
+      /* SCROLL SECTION */
+      .gallery-header {
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-body);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+      }
+
+      .scroll-container {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        padding: 20px 0;
+      }
+
+      .scroll-track {
+        display: flex;
+        gap: 30px;
+        width: max-content;
+        animation: scroll 40s linear infinite;
+      }
+
+      .scroll-track:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(-50% - 15px));
+        }
+      }
+
+      .achievement-image-card {
+        width: 350px;
+        height: 250px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 4px solid white;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        flex-shrink: 0;
+      }
+
+      .achievement-image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 260px;
+          background: white;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+        .main-content {
+          margin-left: 0;
+          padding: 6rem 1.5rem 2rem 1.5rem;
+        }
+        .achievement-image-card {
+          width: 280px;
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="light-bg-overlay"></div>
+
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">DP</div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <a href="new.html" class="nav-link"
+            ><div class="nav-icon"><i class="fas fa-home"></i></div>
+            <span class="nav-text">Home</span></a
+          >
+        </div>
+        <div class="nav-item">
+          <a href="about.html" class="nav-link"
+            ><div class="nav-icon"><i class="fas fa-user"></i></div>
+            <span class="nav-text">About</span></a
+          >
+        </div>
+        <div class="nav-item">
+          <a href="project.html" class="nav-link"
+            ><div class="nav-icon"><i class="fas fa-code"></i></div>
+            <span class="nav-text">Projects</span></a
+          >
+        </div>
+        <div class="nav-item">
+          <a href="achievement.html" class="nav-link active"
+            ><div class="nav-icon"><i class="fas fa-trophy"></i></div>
+            <span class="nav-text">Achievements</span></a
+          >
+        </div>
+        <div class="nav-item">
+          <a href="education.html" class="nav-link"
+            ><div class="nav-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span class="nav-text">Education</span></a
+          >
+        </div>
+        <div class="nav-item">
+          <a href="contact.html" class="nav-link"
+            ><div class="nav-icon"><i class="fas fa-envelope"></i></div>
+            <span class="nav-text">Contact</span></a
+          >
+        </div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-footer">&copy; 2025</div>
+    </nav>
+
+    <main class="main-content">
+      <h1 class="section-title">Achievements & Recognition</h1>
+
+      <div class="achievement-grid">
+        <div class="text-card">
+          <i class="fas fa-award"></i>
+          <h2>Tantrotsav’24 Best Engineer</h2>
+          <p>
+            Winner of the flagship technical competition, outperforming 30+
+            teams in a multi-disciplinary engineering challenge.
+          </p>
+        </div>
+
+        <div class="text-card">
+          <i class="fas fa-medal"></i>
+          <h2>Bioideathon Winner</h2>
+          <p>
+            Awarded 2nd place in the Prabhignyan Bioideathon for developing an
+            innovative Biotech solution among 30+ competing teams.
+          </p>
+        </div>
+
+        <div class="text-card">
+          <i class="fas fa-star"></i>
+          <h2>Shaastra 2024 Finalist</h2>
+          <p>
+            Shortlisted among the top national teams in the prestigious
+            technical fest hosted by <b>IIT Madras</b>.
+          </p>
+        </div>
+
+        <div class="text-card">
+          <i class="fas fa-lightbulb"></i>
+          <h2>Hyphen Ideathon Finalist</h2>
+          <p>
+            Recognized as a top finalist for technical innovation by
+            <b>GDSC-MPSTME Shirpur</b>.
+          </p>
+        </div>
+
+        <div class="text-card">
+          <i class="fas fa-calculator"></i>
+          <h2>Number Nexus Winner</h2>
+          <p>
+            Secured 2nd place in the national-level mathematics event held
+            during Tantrotsav’25.
+          </p>
+        </div>
+
+        <div class="text-card">
+          <i class="fas fa-certificate"></i>
+          <h2>AI & ML Professional</h2>
+          <p>
+            Successfully completed professional technical certification in
+            Artificial Intelligence from Rinex Technologies Pvt. Ltd.
+          </p>
+        </div>
+
+        <div class="text-card">
+          <i class="fas fa-certificate"></i>
+          <h2>DSA Mastery Course</h2>
+          <p>
+            Completed a Data Structure And Algorithm (DSA) mastery course on
+                Udemy ,building a solid foundation in efficient algorithmic
+                problem-solving.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-header">
+        <i class="fas fa-images"></i> Visual Highlights
+      </div>
+
+      <div class="scroll-container">
+        <div class="scroll-track">
+          <div class="achievement-image-card"><img src="best_eng.png" /></div>
+          <div class="achievement-image-card">
+            <img src="Finalist Shaastra.jpg" />
+          </div>
+          <div class="achievement-image-card">
+            <img src="gdsc finalist.jpg" />
+          </div>
+          <div class="achievement-image-card">
+            <img src="ideathon winner.png" />
+          </div>
+          <div class="achievement-image-card">
+            <img src="number nexus winner.jpg" />
+          </div>
+          <div class="achievement-image-card">
+            <img src="Rinex Course completion certificate.jpg" />
+          </div>
+          <div class="achievement-image-card"><img src="best_eng.png" /></div>
+          <div class="achievement-image-card">
+            <img src="Finalist Shaastra.jpg" />
+          </div>
+          <div class="achievement-image-card">
+            <img src="gdsc finalist.jpg" />
+          </div>
+          <div class="achievement-image-card">
+            <img src="ideathon winner.png" />
+          </div>
+          <div class="achievement-image-card">
+            <img src="number nexus winner.jpg" />
+          </div>
+          <div class="achievement-image-card">
+            <img src="Rinex Course completion certificate.jpg" />
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function toggleMobileMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const toggleBtn = document.querySelector(".mobile-menu-toggle i");
+        sidebar.classList.toggle("open");
+        toggleBtn.className = sidebar.classList.contains("open")
+          ? "fas fa-times"
+          : "fas fa-bars";
+      }
+
+      document.addEventListener("click", function (e) {
+        const sidebar = document.getElementById("sidebar");
+        const mobileToggle = document.querySelector(".mobile-menu-toggle");
+        if (
+          sidebar &&
+          mobileToggle &&
+          !sidebar.contains(e.target) &&
+          !mobileToggle.contains(e.target)
+        ) {
+          sidebar.classList.remove("open");
+          document.querySelector(".mobile-menu-toggle i").className =
+            "fas fa-bars";
+        }
+      });
+    </script>
+  </body>
+</html>

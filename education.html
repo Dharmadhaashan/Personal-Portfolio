@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Education - Dharmadhaashan P</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* PROFESSIONAL LIGHT BLUE PALETTE */
+        --bg-grad-start: #f0f9ff;
+        --bg-grad-end: #dbeafe;
+
+        --primary-blue: #0284c7;
+        --accent-blue: #0ea5e9;
+
+        --text-dark: #0f172a; /* Deep navy */
+        --text-body: #475569; /* Slate gray */
+
+        --sidebar-glass: rgba(255, 255, 255, 0.7);
+        --card-glass: rgba(255, 255, 255, 0.5);
+        --border-light: rgba(0, 0, 0, 0.08);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-grad-start);
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-dark);
+      }
+
+      /* BACKGROUND OVERLAY */
+      .light-bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(
+          135deg,
+          var(--bg-grad-start) 0%,
+          var(--bg-grad-end) 100%
+        );
+      }
+
+      .light-bg-overlay::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            var(--border-light) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, var(--border-light) 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.5;
+      }
+
+      /* SIDEBAR NAVIGATION */
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 80px;
+        background: var(--sidebar-glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-right: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 0;
+        z-index: 2000;
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 0.3s ease;
+      }
+
+      @media (hover: hover) {
+        .sidebar:hover {
+          width: 260px;
+          box-shadow: 5px 0 25px rgba(0, 0, 0, 0.05);
+        }
+        .sidebar:hover .nav-text,
+        .sidebar:hover .sidebar-footer {
+          opacity: 1;
+        }
+        .sidebar:hover .sidebar-divider {
+          width: 80%;
+        }
+      }
+
+      .sidebar-logo {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--accent-blue)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+        flex-shrink: 0;
+      }
+
+      .sidebar-nav {
+        flex: 1;
+        width: 100%;
+        padding: 0 0.5rem;
+        overflow-x: hidden;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        color: var(--text-body);
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border-radius: 8px;
+        margin: 0 0.5rem;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+
+      .nav-link:hover {
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.08);
+      }
+      .nav-link.active {
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.12);
+        border-left: 3px solid var(--primary-blue);
+      }
+
+      .nav-icon {
+        width: 24px;
+        font-size: 1.2rem;
+        margin-right: 1rem;
+        display: flex;
+        justify-content: center;
+      }
+      .nav-text {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .sidebar-divider {
+        width: 40px;
+        height: 1px;
+        background: var(--border-light);
+        margin: 1.5rem auto;
+      }
+      .sidebar-footer {
+        padding: 1rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--text-body);
+      }
+
+      /* MOBILE MENU TOGGLE */
+      .mobile-menu-toggle {
+        display: none;
+        position: fixed;
+        top: 1.5rem;
+        left: 1.5rem;
+        z-index: 2100;
+        background: white;
+        border: 1px solid var(--border-light);
+        color: var(--text-dark);
+        font-size: 1.5rem;
+        padding: 0.8rem;
+        border-radius: 12px;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      /* PAGE HEADER */
+      .page-header {
+        padding: 4rem 2rem 1rem 120px;
+        animation: fadeInDown 0.8s ease-out;
+      }
+
+      .page-header h1 {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        color: var(--text-dark);
+        letter-spacing: -1px;
+      }
+
+      /* TIMELINE LAYOUT */
+      #timeline {
+        padding-bottom: 50px;
+        position: relative;
+        z-index: 5;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding-left: 100px;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+      }
+
+      .timeline {
+        width: 100%;
+        max-width: 900px;
+        padding: 0 20px;
+      }
+
+      .timeline ol {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        border-left: 3px solid rgba(2, 132, 199, 0.15); /* Light Blue Line */
+        margin-left: 20px;
+      }
+
+      .timeline ol li {
+        position: relative;
+        padding-left: 45px;
+        margin-bottom: 45px;
+      }
+
+      /* Timeline Dot */
+      .timeline ol li::after {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--primary-blue);
+        border: 3px solid white;
+        box-shadow: 0 0 10px rgba(2, 132, 199, 0.4);
+      }
+
+      /* Education Card Style */
+      .timeline ol li div {
+        background: var(--card-glass);
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid white;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(2, 132, 199, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .timeline ol li div:hover {
+        background: white;
+        transform: translateX(8px);
+        border-color: var(--primary-blue);
+        box-shadow: 0 15px 30px rgba(2, 132, 199, 0.1);
+      }
+
+      .timeline time {
+        display: inline-block;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.08);
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+
+      .timeline p {
+        line-height: 1.7;
+        color: var(--text-body);
+        font-size: 1.05rem;
+      }
+
+      .timeline a {
+        color: var(--accent-blue);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+
+      .timeline a:hover {
+        color: var(--primary-blue);
+        text-decoration: underline;
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 260px;
+          background: white;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+        .page-header {
+          padding: 6rem 1.5rem 0 1.5rem;
+          text-align: center;
+        }
+        #timeline {
+          padding-left: 0;
+          padding-top: 3rem;
+        }
+        .timeline ol {
+          margin-left: 10px;
+        }
+        .timeline ol li {
+          padding-left: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="light-bg-overlay"></div>
+
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">DP</div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <a href="new.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <span class="nav-text">Home</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="about.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <span class="nav-text">About</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="project.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-code"></i></div>
+            <span class="nav-text">Projects</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="achievement.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-trophy"></i></div>
+            <span class="nav-text">Achievements</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="education.html" class="nav-link active">
+            <div class="nav-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span class="nav-text">Education</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="contact.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-envelope"></i></div>
+            <span class="nav-text">Contact</span>
+          </a>
+        </div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-footer">&copy; 2025</div>
+    </nav>
+
+    <header class="page-header">
+      <h1>Education</h1>
+    </header>
+
+    <section id="timeline">
+      <div class="timeline">
+        <ol>
+          <li>
+            <div>
+              <time>2020-21</time>
+              <p>
+                Successfully completed my 10th Standard at
+                <a href="https://velammalbodhicampus.com/" target="_blank"
+                  >Velammal Bodhi Campus Theni</a
+                >. Focused on developing a strong academic base in science and
+                mathematics.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <time>2021-23</time>
+              <p>
+                Earned my High School degree from
+                <a href="https://velammalbodhicampus.com/" target="_blank"
+                  >Velammal Bodhi Campus Theni</a
+                >, cultivating a robust academic background for higher technical
+                studies.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <time>2023-27</time>
+              <p>
+                Currently pursuing my 3rd year in Computer Science at
+                <a href="https://www.amrita.edu/" target="_blank"
+                  >Amrita Vishwa Vidyapeetham Chennai</a
+                >. Actively acquiring advanced coding skills and engineering
+                principles.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <time>2023-24</time>
+              <p>
+                Completed an AI and ML specialization course on
+                <a href="#">Rinex Education</a>, gaining practical knowledge in
+                neural networks and intelligent applications.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <time>2024-25</time>
+              <p>
+                Completed a Data Structure And Algorithm (DSA) mastery course on
+                <a href="https://www.udemy.com/" target="_blank">Udemy</a>,
+                building a solid foundation in efficient algorithmic
+                problem-solving.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <script>
+      function toggleMobileMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const toggleBtn = document.querySelector(".mobile-menu-toggle i");
+        sidebar.classList.toggle("open");
+        toggleBtn.className = sidebar.classList.contains("open")
+          ? "fas fa-times"
+          : "fas fa-bars";
+      }
+
+      document.addEventListener("click", function (e) {
+        const sidebar = document.getElementById("sidebar");
+        const mobileToggle = document.querySelector(".mobile-menu-toggle");
+        if (
+          sidebar &&
+          mobileToggle &&
+          !sidebar.contains(e.target) &&
+          !mobileToggle.contains(e.target)
+        ) {
+          sidebar.classList.remove("open");
+          document.querySelector(".mobile-menu-toggle i").className =
+            "fas fa-bars";
+        }
+      });
+    </script>
+  </body>
+</html>

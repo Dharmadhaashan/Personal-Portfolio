@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects - Dharmadhaashan P</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* PROFESSIONAL LIGHT BLUE PALETTE */
+        --bg-grad-start: #f0f9ff;
+        --bg-grad-end: #dbeafe;
+
+        --primary-blue: #0284c7;
+        --accent-blue: #0ea5e9;
+
+        --text-dark: #0f172a; /* Deep navy */
+        --text-body: #475569; /* Cool gray */
+        --text-light: #ffffff;
+
+        --sidebar-glass: rgba(255, 255, 255, 0.7);
+        --card-glass: rgba(255, 255, 255, 0.6);
+        --border-light: rgba(0, 0, 0, 0.06);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-grad-start);
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-dark);
+      }
+
+      /* BACKGROUND OVERLAY */
+      .light-bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(
+          135deg,
+          var(--bg-grad-start) 0%,
+          var(--bg-grad-end) 100%
+        );
+      }
+
+      .light-bg-overlay::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            var(--border-light) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, var(--border-light) 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.5;
+      }
+
+      /* SIDEBAR NAVIGATION */
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 80px;
+        background: var(--sidebar-glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-right: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 0;
+        z-index: 2000;
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 0.3s ease;
+      }
+
+      @media (hover: hover) {
+        .sidebar:hover {
+          width: 260px;
+          box-shadow: 5px 0 25px rgba(0, 0, 0, 0.05);
+        }
+        .sidebar:hover .nav-text,
+        .sidebar:hover .sidebar-footer {
+          opacity: 1;
+        }
+        .sidebar:hover .sidebar-divider {
+          width: 80%;
+        }
+      }
+
+      .sidebar-logo {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--accent-blue)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+        flex-shrink: 0;
+      }
+
+      .sidebar-nav {
+        flex: 1;
+        width: 100%;
+        padding: 0 0.5rem;
+        overflow-x: hidden;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        color: var(--text-body);
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border-radius: 8px;
+        margin: 0 0.5rem;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+
+      .nav-link:hover {
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.08);
+      }
+      .nav-link.active {
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.12);
+        border-left: 3px solid var(--primary-blue);
+      }
+
+      .nav-icon {
+        width: 24px;
+        font-size: 1.2rem;
+        margin-right: 1rem;
+        display: flex;
+        justify-content: center;
+      }
+      .nav-text {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .sidebar-divider {
+        width: 40px;
+        height: 1px;
+        background: var(--border-light);
+        margin: 1.5rem auto;
+      }
+      .sidebar-footer {
+        padding: 1rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--text-body);
+      }
+
+      /* MOBILE UI */
+      .mobile-menu-toggle {
+        display: none;
+        position: fixed;
+        top: 1.5rem;
+        left: 1.5rem;
+        z-index: 2100;
+        background: white;
+        border: 1px solid var(--border-light);
+        color: var(--text-dark);
+        font-size: 1.5rem;
+        padding: 0.8rem;
+        border-radius: 12px;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      /* PAGE CONTENT */
+      .page-header {
+        padding: 4rem 2rem 2rem 120px;
+        animation: fadeInDown 0.8s ease-out;
+      }
+
+      .page-header h1 {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        color: var(--text-dark);
+        letter-spacing: -1px;
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 30px;
+        padding: 0 40px 40px 120px;
+        z-index: 5;
+        position: relative;
+      }
+
+      /* PROJECT CARDS */
+      .item {
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid white;
+        background: var(--card-glass);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(2, 132, 199, 0.05);
+        display: flex;
+        flex-direction: column;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(2, 132, 199, 0.12);
+        border-color: var(--primary-blue);
+      }
+
+      .item h1 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+        background: linear-gradient(
+          135deg,
+          var(--text-dark),
+          var(--primary-blue)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .item h2 {
+        font-size: 1.1rem;
+        color: var(--primary-blue);
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      .item h3 {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .item p {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--text-body);
+        margin-bottom: 20px;
+      }
+
+      .cta-buttons {
+        margin-top: auto;
+        padding-top: 15px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+        border: none;
+      }
+
+      .btn-primary {
+        background: var(--primary-blue);
+        color: white;
+        box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-blue);
+        transform: scale(1.05);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 260px;
+          background: white;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+        .page-header {
+          padding: 6rem 1.5rem 1rem 1.5rem;
+          text-align: center;
+        }
+        .container {
+          grid-template-columns: 1fr;
+          padding: 20px;
+          margin-left: 0;
+        }
+        .item {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="light-bg-overlay"></div>
+
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">DP</div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <a href="new.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <span class="nav-text">Home</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="about.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <span class="nav-text">About</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="project.html" class="nav-link active">
+            <div class="nav-icon"><i class="fas fa-code"></i></div>
+            <span class="nav-text">Projects</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="achievement.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-trophy"></i></div>
+            <span class="nav-text">Achievements</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="education.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span class="nav-text">Education</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="contact.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-envelope"></i></div>
+            <span class="nav-text">Contact</span>
+          </a>
+        </div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-footer">&copy; 2025</div>
+    </nav>
+
+    <header class="page-header">
+      <h1>Projects</h1>
+    </header>
+
+    <div class="container">
+      <div class="item">
+        <div>
+          <h1>SmartStudyMap</h1>
+          <h2>Structured Study Paths from Notes</h2>
+          <h3>PageRank, Python, MySQL</h3>
+          <p>
+            Developed an intelligent study planner that leverages the
+            <b>PageRank algorithm</b> to rank topics extracted from PDFs. It
+            provides students with an optimized learning order based on topic
+            importance.
+          </p>
+          <p>
+            Features interactive <b>graph visualization</b> to represent
+            dependencies between concepts, ensuring efficient study session
+            planning.
+          </p>
+        </div>
+        <div class="cta-buttons">
+          <a
+            href="https://github.com/Dharmadhaashan/EduMate"
+            class="btn btn-primary"
+            target="_blank"
+            >View Repository</a
+          >
+        </div>
+      </div>
+
+      <div class="item">
+        <div>
+          <h1>SmartFlow Traffic AI</h1>
+          <h2>AI-Powered Traffic Optimization</h2>
+          <h3>Python, OpenCV, PyTorch</h3>
+          <p>
+            Addressed urban congestion by creating a real-time
+            <b>Traffic Optimization System</b>. Unlike static signals, this AI
+            adapts signal timing based on vehicle density detected via computer
+            vision.
+          </p>
+          <p>
+            Prioritizes <b>emergency vehicles</b> through automated lane
+            clearing, significantly reducing emergency response times in
+            high-traffic areas.
+          </p>
+        </div>
+        <div class="cta-buttons">
+          <a
+            href="https://github.com/Dharmadhaashan/SmartFlow-AI-Powered-Traffic-Optimization-System"
+            class="btn btn-primary"
+            target="_blank"
+            >View Repository</a
+          >
+        </div>
+      </div>
+
+      <div class="item">
+        <div>
+          <h1>SecureLearning App</h1>
+          <h2>Platform with Face Recognition Testing</h2>
+          <h3>OpenCV, Full-Stack, SQL, C</h3>
+          <p>
+            A full-stack online education portal. To ensure academic integrity,
+            I integrated a <b>biometric proctoring module</b> using Python-based
+            face recognition.
+          </p>
+          <p>
+            The system authenticates the student throughout the test duration,
+            preventing unauthorized assistance or impersonation.
+          </p>
+        </div>
+        <div class="cta-buttons">
+          <a
+            href="https://github.com/Dharmadhaashan"
+            class="btn btn-primary"
+            target="_blank"
+            >Explore Github</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function toggleMobileMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const toggleBtn = document.querySelector(".mobile-menu-toggle i");
+        sidebar.classList.toggle("open");
+        toggleBtn.className = sidebar.classList.contains("open")
+          ? "fas fa-times"
+          : "fas fa-bars";
+      }
+
+      document.addEventListener("click", function (e) {
+        const sidebar = document.getElementById("sidebar");
+        const mobileToggle = document.querySelector(".mobile-menu-toggle");
+        if (
+          sidebar &&
+          mobileToggle &&
+          !sidebar.contains(e.target) &&
+          !mobileToggle.contains(e.target)
+        ) {
+          sidebar.classList.remove("open");
+          document.querySelector(".mobile-menu-toggle i").className =
+            "fas fa-bars";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Me - Dharmadhaashan P</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+    <script type="text/javascript">
+      (function () {
+        emailjs.init({
+          publicKey: "Lwnas3YLOA4tZ1kUH",
+        });
+      })();
+    </script>
+    <script src="script.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* PROFESSIONAL LIGHT BLUE PALETTE */
+        --bg-grad-start: #f0f9ff;
+        --bg-grad-end: #dbeafe;
+
+        --primary-blue: #0284c7;
+        --accent-blue: #0ea5e9;
+
+        --text-dark: #0f172a; /* Deep navy */
+        --text-body: #475569; /* Slate gray */
+
+        --sidebar-glass: rgba(255, 255, 255, 0.7);
+        --card-glass: rgba(255, 255, 255, 0.6);
+        --border-light: rgba(0, 0, 0, 0.08);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-grad-start);
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-dark);
+      }
+
+      /* BACKGROUND OVERLAY */
+      .light-bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(
+          135deg,
+          var(--bg-grad-start) 0%,
+          var(--bg-grad-end) 100%
+        );
+      }
+
+      .light-bg-overlay::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            var(--border-light) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, var(--border-light) 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.5;
+      }
+
+      /* SIDEBAR NAVIGATION */
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 80px;
+        background: var(--sidebar-glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-right: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 0;
+        z-index: 2000;
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 0.3s ease;
+      }
+
+      @media (hover: hover) {
+        .sidebar:hover {
+          width: 260px;
+          box-shadow: 5px 0 25px rgba(0, 0, 0, 0.05);
+        }
+        .sidebar:hover .nav-text,
+        .sidebar:hover .sidebar-footer {
+          opacity: 1;
+        }
+        .sidebar:hover .sidebar-divider {
+          width: 80%;
+        }
+      }
+
+      .sidebar-logo {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--accent-blue)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+        flex-shrink: 0;
+      }
+
+      .sidebar-nav {
+        flex: 1;
+        width: 100%;
+        padding: 0 0.5rem;
+        overflow-x: hidden;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        color: var(--text-body);
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border-radius: 8px;
+        margin: 0 0.5rem;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+
+      .nav-link:hover {
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.08);
+      }
+      .nav-link.active {
+        color: var(--primary-blue);
+        background: rgba(2, 132, 199, 0.12);
+        border-left: 3px solid var(--primary-blue);
+      }
+
+      .nav-icon {
+        width: 24px;
+        font-size: 1.2rem;
+        margin-right: 1rem;
+        display: flex;
+        justify-content: center;
+      }
+      .nav-text {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .sidebar-divider {
+        width: 40px;
+        height: 1px;
+        background: var(--border-light);
+        margin: 1.5rem auto;
+      }
+      .sidebar-footer {
+        padding: 1rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--text-body);
+      }
+
+      /* MOBILE MENU TOGGLE */
+      .mobile-menu-toggle {
+        display: none;
+        position: fixed;
+        top: 1.5rem;
+        left: 1.5rem;
+        z-index: 2100;
+        background: white;
+        border: 1px solid var(--border-light);
+        color: var(--text-dark);
+        font-size: 1.5rem;
+        padding: 0.8rem;
+        border-radius: 12px;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      /* CONTACT FORM SECTION */
+      #contactme {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        width: 100%;
+        padding-left: 80px;
+        position: relative;
+        z-index: 5;
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .form-container {
+        background: var(--card-glass);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid white;
+        box-shadow: 0 20px 50px rgba(2, 132, 199, 0.1);
+        border-radius: 24px;
+        width: 100%;
+        max-width: 500px;
+        padding: 40px;
+        text-align: center;
+      }
+
+      .form-container h1 {
+        font-size: 2.2rem;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+        letter-spacing: -1px;
+      }
+
+      .form-container p {
+        color: var(--text-body);
+        margin-bottom: 30px;
+        font-size: 1rem;
+      }
+
+      .formEntry {
+        display: block;
+        width: 100%;
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(2, 132, 199, 0.1);
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--text-dark);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .formEntry:focus {
+        outline: none;
+        background: white;
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+      }
+
+      .message {
+        height: 150px;
+        resize: none;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 15px;
+        border-radius: 50px;
+        border: none;
+        background: var(--primary-blue);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+      }
+
+      .submit-btn:hover {
+        background: var(--accent-blue);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(2, 132, 199, 0.4);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 260px;
+          background: white;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+        #contactme {
+          padding-left: 0;
+          padding-top: 60px;
+        }
+        .form-container {
+          width: 90%;
+          padding: 30px 20px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="light-bg-overlay"></div>
+
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">DP</div>
+      <div class="sidebar-nav">
+        <div class="nav-item">
+          <a href="new.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <span class="nav-text">Home</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="about.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <span class="nav-text">About</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="project.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-code"></i></div>
+            <span class="nav-text">Projects</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="achievement.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-trophy"></i></div>
+            <span class="nav-text">Achievements</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="education.html" class="nav-link">
+            <div class="nav-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span class="nav-text">Education</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="contact.html" class="nav-link active">
+            <div class="nav-icon"><i class="fas fa-envelope"></i></div>
+            <span class="nav-text">Contact</span>
+          </a>
+        </div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-footer">&copy; 2025</div>
+    </nav>
+
+    <section id="contactme">
+      <div class="form-container">
+        <h1>Message Me</h1>
+        <p>Fill out the form below to get in touch.</p>
+
+        <form onsubmit="return false;">
+          <input
+            type="text"
+            class="formEntry"
+            placeholder="Your Name"
+            id="name"
+            required
+          />
+          <input
+            type="email"
+            class="formEntry"
+            placeholder="Your Email"
+            id="email"
+            required
+          />
+          <input
+            type="text"
+            class="formEntry"
+            placeholder="Subject"
+            id="subject"
+            required
+          />
+          <textarea
+            class="formEntry message"
+            id="message"
+            placeholder="Your Message..."
+            required
+          ></textarea>
+
+          <button class="submit-btn" onclick="sendMail()">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      function toggleMobileMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const toggleBtn = document.querySelector(".mobile-menu-toggle i");
+        sidebar.classList.toggle("open");
+        toggleBtn.className = sidebar.classList.contains("open")
+          ? "fas fa-times"
+          : "fas fa-bars";
+      }
+
+      document.addEventListener("click", function (e) {
+        const sidebar = document.getElementById("sidebar");
+        const mobileToggle = document.querySelector(".mobile-menu-toggle");
+        if (
+          sidebar &&
+          mobileToggle &&
+          !sidebar.contains(e.target) &&
+          !mobileToggle.contains(e.target)
+        ) {
+          sidebar.classList.remove("open");
+          document.querySelector(".mobile-menu-toggle i").className =
+            "fas fa-bars";
+        }
+      });
+    </script>
+  </body>
+</html>
